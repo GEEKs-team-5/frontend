@@ -1,9 +1,18 @@
+enabled: true
 groups:
   - claude
   - codex
-
+language: ko
 overrides:
-  # 스킬 — 워크플로(git-commit, write-pr, planning, resolve-reviews)만 유지
+  claude/agents/contradiction-finder: false
+  claude/agents/doc-polisher: false
+  claude/agents/kotlin-convention-validator: false
+  claude/agents/kotlin-test-fixer: false
+  claude/agents/prompt-polisher: false
+  claude/hooks/dispatcher: true
+  claude/hooks/eslint: true
+  claude/hooks/prettier: true
+  claude/settings: true
   claude/skills/api-design: false
   claude/skills/database-schema: false
   claude/skills/docker: false
@@ -15,6 +24,15 @@ overrides:
   claude/skills/systematic-debugging: false
   claude/skills/test: false
   claude/skills/the-sdk: false
+  codex/agents/contradiction-finder: false
+  codex/agents/doc-polisher: false
+  codex/agents/kotlin-convention-validator: false
+  codex/agents/kotlin-test-fixer: false
+  codex/agents/prompt-polisher: false
+  codex/hooks-json: true
+  codex/hooks/dispatcher: true
+  codex/hooks/eslint: true
+  codex/hooks/prettier: true
   codex/skills/api-design: false
   codex/skills/database-schema: false
   codex/skills/docker: false
@@ -26,28 +44,3 @@ overrides:
   codex/skills/systematic-debugging: false
   codex/skills/test: false
   codex/skills/the-sdk: false
-
-  # 에이전트 — web-researcher만 유지
-  claude/agents/contradiction-finder: false
-  claude/agents/kotlin-convention-validator: false
-  claude/agents/doc-polisher: false
-  claude/agents/prompt-polisher: false
-  claude/agents/kotlin-test-fixer: false
-  codex/agents/contradiction-finder: false
-  codex/agents/kotlin-convention-validator: false
-  codex/agents/doc-polisher: false
-  codex/agents/prompt-polisher: false
-  codex/agents/kotlin-test-fixer: false
-
-  # 훅 — 필수(dispatcher + settings/hooks-json) + prettier, eslint
-  claude/hooks/dispatcher: true
-  claude/settings: true
-  claude/hooks/prettier: true
-  claude/hooks/eslint: true
-  codex/hooks/dispatcher: true
-  codex/hooks-json: true
-  codex/hooks/prettier: true
-  codex/hooks/eslint: true
-
-# PR 설정 — 팀 공용어 한국어
-language: ko
